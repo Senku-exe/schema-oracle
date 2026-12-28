@@ -1,0 +1,21 @@
+name: "schema-oracle"
+description: "JSON Schema inferrer, breaking-change diff classifier, and deterministic edge-case payload generator for API CI."
+author: "Senku.exe"
+
+inputs:
+  args:
+    description: "CLI arguments passed to schema-oracle"
+    required: false
+    default: "--help"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install and run schema-oracle
+      shell: bash
+      env:
+        TOOL_ARGS: ${{ inputs.args }}
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        # shellcheck disable=SC2086
+        schema-oracle $TOOL_ARGS
